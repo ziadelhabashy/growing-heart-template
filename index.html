@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growing Heart Love Page – Free Romantic HTML Template</title>
+<meta name="description" content="Tap the button and watch a heart grow with every sweet line until it fills the screen. Free, customizable romantic HTML page to ask a question, confess, or say I love you.">
+<meta name="keywords" content="growing heart, love confession website, will you be my girlfriend, romantic html page, i love you website, valentines page, cute website for girlfriend, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/growing-heart-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Growing Heart Love Page – Free Romantic HTML Template">
+<meta property="og:description" content="Tap the button and watch a heart grow with every sweet line until it fills the screen. Free, customizable romantic HTML page to ask a question, confess, or say I love you.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/growing-heart-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/growing-heart-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Growing Heart Love Page – Free Romantic HTML Template">
+<meta name="twitter:description" content="Tap the button and watch a heart grow with every sweet line until it fills the screen. Free, customizable romantic HTML page to ask a question, confess, or say I love you.">
+<meta name="twitter:image" content="https://ziadelhabashy.github.io/growing-heart-template/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Growing Heart Love Page \u2013 Free Romantic HTML Template", "description": "Tap the button and watch a heart grow with every sweet line until it fills the screen. Free, customizable romantic HTML page to ask a question, confess, or say I love you.", "url": "https://ziadelhabashy.github.io/growing-heart-template/", "image": "https://ziadelhabashy.github.io/growing-heart-template/preview.png", "keywords": "growing heart, love confession website, will you be my girlfriend, romantic html page, i love you website, valentines page, cute website for girlfriend, html template", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ziad El-Habashy", "url": "https://github.com/ziadelhabashy"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBEFF1;
+    --heart: #C8364F;
+    --ink: #4A1422;
+    --soft: #8A5562;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stage {
+    position: fixed; inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: env(safe-area-inset-top, 0px) 1.25rem env(safe-area-inset-bottom, 0px);
+  }
+
+  .heart-wrap {
+    position: absolute;
+    left: 50%; top: 42%;
+    width: 80px; height: 80px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .heart {
+    width: 100%; height: 100%;
+    fill: var(--heart);
+    transform: scale(1);
+    transition: transform .7s cubic-bezier(.34, 1.56, .64, 1);
+    animation: beat 1.3s ease-in-out infinite;
+    transform-origin: center;
+    display: block;
+  }
+  .heart-wrap.final .heart { transition: transform 1.4s cubic-bezier(.6, 0, .3, 1); animation: none; }
+  @keyframes beat {
+    0%, 100% { scale: 1; }
+    15% { scale: 1.08; }
+    30% { scale: 1; }
+    45% { scale: 1.05; }
+  }
+
+  .message {
+    position: absolute;
+    left: 0; right: 0;
+    top: 68%;
+    padding: 0 1.25rem;
+    text-align: center;
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    font-style: italic;
+    min-height: 3rem;
+    z-index: 2;
+    transition: opacity .3s;
+  }
+
+  .ask {
+    position: absolute;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+    transform: translateX(-50%);
+    font: inherit;
+    font-size: 1.2rem;
+    padding: .9rem 1.8rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--heart);
+    color: #FFF3F5;
+    cursor: pointer;
+    white-space: nowrap;
+    z-index: 3;
+    box-shadow: 0 10px 24px -10px rgba(140, 20, 45, .6);
+    transition: transform .15s, opacity .5s;
+  }
+  .ask:active { transform: translateX(-50%) scale(.95); }
+  .ask:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .ask[hidden] { display: none; }
+
+  .hint {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem);
+    text-align: center;
+    color: var(--soft);
+    font-style: italic;
+    font-size: 1.25rem;
+    z-index: 3;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .hint .arrow {
+    display: block;
+    font-style: normal;
+    font-size: 1.8rem;
+    color: var(--heart);
+    animation: nudge 1.1s ease-in-out infinite;
+  }
+  .hint.gone { opacity: 0; }
+  @keyframes nudge { 50% { transform: translateY(8px); } }
+
+  .ending {
+    position: absolute; inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+    color: #FFF3F5;
+    z-index: 4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease .9s;
+  }
+  .ending.on { opacity: 1; pointer-events: auto; }
+  .ending .big {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+    line-height: 1.3;
+    max-width: 18ch;
+  }
+  .ending .name {
+    font-family: "Pinyon Script", cursive;
+    font-size: clamp(3.4rem, 15vw, 5rem);
+    line-height: 1.1;
+    margin: .3rem 0 .6rem;
+  }
+  .ending .sub { font-style: italic; font-size: 1.3rem; opacity: .9; }
+  .ending .sign {
+    margin-top: 2.5rem;
+    font-family: "Pinyon Script", cursive;
+    font-size: 2.2rem;
+    opacity: .95;
+  }
+  .again {
+    margin-top: 1.5rem;
+    font: inherit;
+    font-size: 1rem;
+    background: none;
+    border: none;
+    color: #FFF3F5;
+    opacity: .7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heart { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="heart-wrap" id="heartWrap" aria-hidden="true">
+    <svg class="heart" id="heart" viewBox="0 0 32 29">
+      <path d="M16 28.5 C 6 21, 0 15.5, 0 8.8 C 0 3.8, 3.8 0, 8.6 0 C 11.6 0, 14.4 1.6, 16 4.2 C 17.6 1.6, 20.4 0, 23.4 0 C 28.2 0, 32 3.8, 32 8.8 C 32 15.5, 26 21, 16 28.5 Z"/>
+    </svg>
+  </div>
+
+  <p class="message" id="message" aria-live="polite"></p>
+
+  <p class="hint" id="hint" aria-hidden="true">{{HINT_START}}<span class="arrow">↓</span></p>
+
+  <button class="ask" id="ask">{{BUTTON}}</button>
+
+  <div class="ending" id="ending" aria-hidden="true">
+    <p class="big">{{FINAL_LINE}}</p>
+    <p class="name">{{RECIPIENT}}</p>
+    <p class="sub">{{FINAL_SUB}}</p>
+    <p class="sign">{{SENDER}}</p>
+    <button class="again" id="again">{{AGAIN_BUTTON}}</button>
+  </div>
+</main>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    RECIPIENT: 'Her Name',
+    SENDER: 'Your Name',
+    PAGE_TITLE: 'For {{RECIPIENT}}',
+
+    BUTTON: '[Button question]',
+    HINT_START: 'Tap the button, {{RECIPIENT}}',
+    HINT_KEEP: 'Keep tapping the button',
+
+    // Each tap: [text under the heart, next button text]. The heart grows each step.
+    STEPS: [
+      ['[Step 1 text]', '[Button 2]'],
+      ['[Step 2 text]', '[Button 3]'],
+      ['[Step 3 text]', '[Button 4]'],
+      ['[Step 4 text]', '[Button 5]'],
+      ['[Step 5 text]', '[Final button]']
+    ],
+
+    // Full-screen ending
+    FINAL_LINE: '[Final line]',
+    FINAL_SUB: '[Small line under the name]',
+    AGAIN_BUTTON: 'Ask again',
+
+    NTFY_TOPIC: ''                  // optional: your ntfy topic for phone notifications
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  CONFIG.INITIAL = CONFIG.INITIAL || String(CONFIG.RECIPIENT || '').charAt(0);
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+    document.querySelectorAll('*').forEach(el => [...el.attributes].forEach(a => {
+      if (a.value.includes('{{')) a.value = tpl(a.value);
+    }));
+    document.querySelectorAll('[data-lines]').forEach(el => {
+      el.textContent = '';
+      (CONFIG[el.dataset.lines] || []).forEach(t => {
+        const p = document.createElement('p');
+        p.textContent = tpl(t);
+        el.appendChild(p);
+      });
+    });
+  })();
+  function notify(msg) {
+    if (!CONFIG.NTFY_TOPIC) return;
+    fetch('https://ntfy.sh/' + CONFIG.NTFY_TOPIC, { method: 'POST', body: msg, keepalive: true }).catch(() => {});
+  }
+
+  const scales = [1.6, 2.4, 3.4, 4.6, 6, 7.5, 9];
+  const steps = CONFIG.STEPS.map((st, n) => ({
+    scale: scales[Math.min(n, scales.length - 1)], text: tpl(st[0]), btn: tpl(st[1])
+  }));
+
+  const heart = document.getElementById('heart');
+  const wrap = document.getElementById('heartWrap');
+  const message = document.getElementById('message');
+  const ask = document.getElementById('ask');
+  const ending = document.getElementById('ending');
+  const again = document.getElementById('again');
+  let i = 0;
+
+  ask.addEventListener('click', () => {
+    const hint = document.getElementById('hint');
+    if (i < steps.length) hint.firstChild.textContent = tpl('{{HINT_KEEP}}');
+    else hint.classList.add('gone');
+    if (i === 0) notify('❤️ ' + CONFIG.RECIPIENT + ' opened the heart page');
+
+    if (i < steps.length) {
+      const s = steps[i];
+      heart.style.transform = `scale(${s.scale})`;
+      message.textContent = s.text;
+      ask.textContent = s.btn;
+      i++;
+      return;
+    }
+
+    // Final: heart fills the whole screen
+    const cover = Math.max(window.innerWidth, window.innerHeight) / 80 * 3.2;
+    wrap.classList.add('final');
+    heart.style.transform = `scale(${cover})`;
+    message.style.opacity = 0;
+    ask.hidden = true;
+    ending.classList.add('on');
+    ending.setAttribute('aria-hidden', 'false');
+    notify('💖 ' + CONFIG.RECIPIENT + ' reached the end');
+  });
+
+  again.addEventListener('click', () => {
+    i = 0;
+    const hint = document.getElementById('hint');
+    hint.firstChild.textContent = tpl('{{HINT_START}}');
+    hint.classList.remove('gone');
+    ending.classList.remove('on');
+    ending.setAttribute('aria-hidden', 'true');
+    wrap.classList.remove('final');
+    heart.style.transform = 'scale(1)';
+    message.textContent = '';
+    message.style.opacity = 1;
+    ask.textContent = tpl('{{BUTTON}}');
+    ask.hidden = false;
+  });
+</script>
+</body>
+</html>
